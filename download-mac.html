@@ -83,8 +83,12 @@
   footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; color: #aaa; font-size: 0.85rem; }
   footer a { color: var(--accent); text-decoration: none; }
 
+  .dl-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .dl-row .dl-btn { margin-bottom: 0; }
+  .dl-btn-alt { background: #58B99D; }
+  .which { font-size: 0.85rem; color: #666; margin: 14px 0 40px; }
   @media print {
-    .back, .dl-btn, .save-pdf, footer { display: none; }
+    .back, .dl-btn, .which, .save-pdf, footer { display: none; }
     .container { padding: 20px; }
     h1 { font-size: 1.6rem; }
     .info-box, .why-box, .trouble-box { break-inside: avoid; }
@@ -95,38 +99,39 @@
 <div class="container">
   <a href="/" class="back">&larr; Back to kenso.shop</a>
   <h1>Download KENSO for Mac</h1>
-  <p class="sub">Click the button to download. Please read the note below before your first launch.</p>
+  <p class="sub">Choose the version for your Mac. macOS 11 or later.</p>
 
-  <a href="https://github.com/sebastianwangler/kenso-website/releases/download/v1.0.0/KENSO.dmg" class="dl-btn">
-    <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
-    Download KENSO.dmg
-  </a>
+  <div class="dl-row">
+    <a href="https://github.com/sebastianwangler/kenso-website/releases/download/v1.0.0/KENSO.dmg" class="dl-btn">
+      <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+      Apple Silicon (M1&ndash;M4)
+    </a>
+    <a href="https://github.com/sebastianwangler/kenso-website/releases/download/v1.0.0/KENSO-Intel.dmg" class="dl-btn dl-btn-alt">
+      <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+      Intel Mac
+    </a>
+  </div>
+  <p class="which">Not sure which one? Apple menu &rarr; <strong>About This Mac</strong>: &ldquo;Chip: Apple M&hellip;&rdquo; = Apple Silicon, &ldquo;Processor: Intel&rdquo; = Intel Mac.</p>
 
   <div class="info-box">
-    <h2>First launch: macOS Gatekeeper</h2>
-    <p>On first launch, macOS may show a dialog like this:</p>
-    <div class="dialog-mock">
-      <strong>"KENSO" cannot be opened because the developer cannot be verified.</strong>
-      macOS cannot verify that this app is free from malware.
-    </div>
-    <p>Don't worry — simply follow these steps:</p>
+    <h2>Installation</h2>
     <ol class="steps">
-      <li><span class="num">1</span> <strong>Right-click</strong> (or Control-click) on KENSO.app</li>
-      <li><span class="num">2</span> Select <strong>Open</strong> from the context menu</li>
-      <li><span class="num">3</span> Click <strong>Open</strong> in the dialog that appears</li>
-      <li><span class="num">4</span> KENSO will launch — macOS remembers your choice for future starts</li>
+      <li><span class="num">1</span> Open the downloaded <strong>.dmg</strong> file</li>
+      <li><span class="num">2</span> Drag <strong>KENSO</strong> into your <strong>Applications</strong> folder</li>
+      <li><span class="num">3</span> Eject the disk image and open KENSO from Applications</li>
     </ol>
+    <p>Everything KENSO needs (including R and all statistical packages) is built in &mdash; nothing else to install.</p>
   </div>
 
   <div class="why-box">
-    <h2>Why does this happen?</h2>
-    <p>KENSO is notarized by Apple, which confirms the app is free from malware. However, because KENSO is not a native Mac app but an R-based application packaged for macOS, Gatekeeper may still show a warning on first launch. KENSO is built by an independent developer — the app is safe to run, it runs entirely on your Mac and your data never leaves the machine.</p>
+    <h2>Signed and notarized by Apple</h2>
+    <p>KENSO is signed with an Apple Developer ID and notarized by Apple, so it opens without security warnings. KENSO runs entirely on your Mac &mdash; your data never leaves the machine.</p>
   </div>
 
   <div class="trouble-box">
     <h2>Troubleshooting</h2>
     <ul>
-      <li>If right-click &rarr; Open doesn't work: go to <strong>System Settings &rarr; Privacy & Security</strong> &rarr; scroll down &rarr; click <strong>"Open Anyway"</strong> next to the KENSO message</li>
+      <li>If macOS still shows a warning: go to <strong>System Settings &rarr; Privacy &amp; Security</strong> &rarr; scroll down &rarr; click <strong>&ldquo;Open Anyway&rdquo;</strong> next to the KENSO message</li>
       <li>Make sure you drag KENSO.app to your <strong>Applications</strong> folder before opening</li>
     </ul>
   </div>
@@ -137,7 +142,7 @@
   </button>
 
   <footer>
-    <p>&copy; 2026 KENSO &middot; <a href="/">kenso.shop</a> &middot; <a href="mailto:support@kenso.shop">support@kenso.shop</a></p>
+    <p>&copy; 2026 KENSO&trade; &middot; <a href="/">kenso.shop</a> &middot; <a href="mailto:support@kenso.shop">support@kenso.shop</a></p>
   </footer>
 </div>
 </body>
