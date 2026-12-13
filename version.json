@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "url_mac": "https://kenso.shop/download-mac.html",
   "url_win": "https://kenso.shop/download-win.html",
-  "notes": ""
+  "notes": "Fixes a large empty space under the title when a Y maximum is set, gives each group its own default colour, and lets you drop Excel/CSV files anywhere in the window."
 }
